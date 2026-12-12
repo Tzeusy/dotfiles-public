@@ -1,6 +1,7 @@
 # AI coding-agent launchers (each is a no-op unless the CLI is installed).
 # Private, workflow-specific launchers live in the overlay.
 
+alias ag="agy --dangerously-skip-permissions"
 alias cc="claude --dangerously-skip-permissions --model opus --effort medium"
 alias ccol="claude --dangerously-skip-permissions --model opus --effort low"
 alias ccom="claude --dangerously-skip-permissions --model opus --effort medium"
@@ -16,5 +17,5 @@ alias cxsh="codex --yolo --model gpt-6.2-sol --config model_reasoning_effort='\"
 alias cxsx="codex --yolo --model gpt-6.2-sol --config model_reasoning_effort='\"max\"'"
 alias cxtl="codex --yolo --model gpt-6.1-terra --config model_reasoning_effort='\"low\"'"
 alias cxth="codex --yolo --model gpt-6.1-terra --config model_reasoning_effort='\"high\"'"
-alias cxal="codex --yolo --model gpt-6.2-astra --config model_reasoning_effort='\"low\"'"
-alias cxah="codex --yolo --model gpt-6.2-astra --config model_reasoning_effort='\"high\"'"
+alias cxal="codex --yolo --model gpt-6.3-astra --config model_reasoning_effort='\"low\"'"
+alias cxah="codex --yolo --model gpt-6.3-astra --config model_reasoning_effort='\"high\"'"
