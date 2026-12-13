@@ -323,9 +323,7 @@ bind-key -n M-7 select-window -t 7
 bind-key -n M-8 select-window -t 8
 bind-key -n M-9 select-window -t 9
 
-# Switch panes with Shift+Left/Right, fall back to windows at pane edge
-bind -n S-Left if-shell -F '#{pane_at_left}' 'previous-window' 'select-pane -L'
-bind -n S-Right if-shell -F '#{pane_at_right}' 'next-window' 'select-pane -R'
+# Switch panes with Shift+Up/Down, fall back to windows at pane edge
 bind -n S-Up if-shell -F '#{pane_at_top}' 'previous-window' 'select-pane -U'
 bind -n S-Down if-shell -F '#{pane_at_bottom}' 'next-window' 'select-pane -D'
 
