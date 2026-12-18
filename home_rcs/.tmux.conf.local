@@ -279,6 +279,18 @@ set -g history-limit 100000
 # start with mouse mode enabled
 set -g mouse on
 
+# ignore accidental tiny mouse drags so misclicks don't clobber the clipboard
+# copies when |dx| >= 3, |dy| >= 2, or (|dy| >= 1 and |dx| >= 2);
+# otherwise exits copy-mode (or only clears selection when scrolled up in history)
+bind-key -T copy-mode-vi MouseDragEnd1Pane \
+  if-shell -F '#{&&:#{selection_present},#{||:#{e|>=:#{e|-:#{selection_end_x},#{selection_start_x}},3},#{e|<=:#{e|-:#{selection_end_x},#{selection_start_x}},-3},#{e|>=:#{e|-:#{selection_end_y},#{selection_start_y}},2},#{e|<=:#{e|-:#{selection_end_y},#{selection_start_y}},-2},#{&&:#{!=:#{selection_start_y},#{selection_end_y}},#{||:#{e|>=:#{e|-:#{selection_end_x},#{selection_start_x}},2},#{e|<=:#{e|-:#{selection_end_x},#{selection_start_x}},-2}}}}}' \
+    { send-keys -X copy-pipe-and-cancel } \
+    { if-shell -F '#{scroll_position}' { send-keys -X clear-selection } { send-keys -X cancel } }
+bind-key -T copy-mode MouseDragEnd1Pane \
+  if-shell -F '#{&&:#{selection_present},#{||:#{e|>=:#{e|-:#{selection_end_x},#{selection_start_x}},3},#{e|<=:#{e|-:#{selection_end_x},#{selection_start_x}},-3},#{e|>=:#{e|-:#{selection_end_y},#{selection_start_y}},2},#{e|<=:#{e|-:#{selection_end_y},#{selection_start_y}},-2},#{&&:#{!=:#{selection_start_y},#{selection_end_y}},#{||:#{e|>=:#{e|-:#{selection_end_x},#{selection_start_x}},2},#{e|<=:#{e|-:#{selection_end_x},#{selection_start_x}},-2}}}}}' \
+    { send-keys -X copy-pipe-and-cancel } \
+    { if-shell -F '#{scroll_position}' { send-keys -X clear-selection } { send-keys -X cancel } }
+
 # reduce key chord latency
 set -g escape-time 10
 
